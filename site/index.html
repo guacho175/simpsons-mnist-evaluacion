@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compara dos redes neuronales entrenadas con Simpsons-MNIST.">
+  <title>Simpsons-MNIST · Evaluación 1</title>
+  <link rel="stylesheet" href="./estilos.css">
+  <script type="module" src="./comparador.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <div class="ancho">
+      <a href="./" class="marca">Simpsons-MNIST</a>
+      <nav aria-label="Enlaces del proyecto">
+        <a href="#resultados">Resultados</a>
+        <a href="https://github.com/guacho175/simpsons-mnist-evaluacion">Código y notebook ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="ancho">
+    <section class="portada" aria-labelledby="titulo">
+      <div>
+        <p class="rotulo">Evaluación 1 · Machine Learning</p>
+        <h1 id="titulo">Dos redes.<br>La misma imagen.</h1>
+        <p>Compara dos clasificadores de personajes de Los Simpson entrenados con imágenes RGB de 28 × 28 píxeles.</p>
+        <a class="accion" href="#comparador">Comparar modelos ↓</a>
+      </div>
+      <dl class="resumen">
+        <div><dt>Red de 64 neuronas</dt><dd>38,70&nbsp;%</dd></div>
+        <div><dt>Red de 128 neuronas</dt><dd>45,65&nbsp;%</dd></div>
+        <div><dt>Imágenes de prueba</dt><dd>2.000</dd></div>
+      </dl>
+    </section>
+
+    <section id="comparador" aria-labelledby="titulo-comparador">
+      <h2 id="titulo-comparador">Comparador</h2>
+      <p class="bajada">Elige una imagen para ver qué predice cada red. La inferencia ocurre en tu navegador.</p>
+      <div class="mesa">
+        <div class="panel entrada">
+          <label for="archivo">Elegir imagen</label>
+          <input type="file" id="archivo" accept="image/jpeg,image/png,image/webp">
+          <p class="detalle">JPG, PNG o WebP · Hasta 10 MB</p>
+          <canvas id="vista" width="28" height="28" aria-label="Entrada RGB reducida a 28 por 28 píxeles" role="img" hidden></canvas>
+          <p class="detalle" id="estado" role="status">Esperando una imagen.</p>
+        </div>
+        <article class="panel" aria-labelledby="titulo-a">
+          <p class="rotulo">Modelo A</p><h3 id="titulo-a">64 neuronas</h3>
+          <ol id="predicciones-a" aria-label="Tres mayores puntajes del modelo A"></ol>
+        </article>
+        <article class="panel" aria-labelledby="titulo-b">
+          <p class="rotulo">Modelo B</p><h3 id="titulo-b">128 neuronas</h3>
+          <ol id="predicciones-b" aria-label="Tres mayores puntajes del modelo B"></ol>
+        </article>
+      </div>
+      <p class="detalle">Los modelos siempre eligen dentro de diez clases. Sus puntajes pueden ser altos incluso si se equivocan.</p>
+    </section>
+
+    <section id="resultados" aria-labelledby="titulo-resultados">
+      <h2 id="titulo-resultados">Resultados del experimento</h2>
+      <p class="bajada">La red de 128 neuronas obtuvo 6,95 puntos porcentuales más de exactitud en el mismo conjunto de prueba.</p>
+      <details class="panel">
+        <summary>Ver matriz de confusión y curvas</summary>
+        <figure><img src="./evidencias/matriz-confusion.png" alt="Matriz de confusión de la red de 128 neuronas" loading="lazy"><figcaption>Clase real frente a clase predicha en el conjunto de prueba.</figcaption></figure>
+        <div class="graficas">
+          <figure><img src="./evidencias/curvas-64.png" alt="Curvas de exactitud y pérdida del modelo A" loading="lazy"><figcaption>Modelo A · 64 neuronas.</figcaption></figure>
+          <figure><img src="./evidencias/curvas-128.png" alt="Curvas de exactitud y pérdida del modelo B" loading="lazy"><figcaption>Modelo B · 128 neuronas.</figcaption></figure>
+        </div>
+      </details>
+    </section>
+    <footer>Proyecto académico de Christian Galíndez. Demostración independiente y sin afiliación con los titulares de Los Simpson.</footer>
+  </main>
+</body>
+</html>
