@@ -3,3 +3,4 @@
 *.wasm binary
 *.png binary
 site/runtime/** -whitespace
+site/ejemplos/LICENSE -text -whitespace
