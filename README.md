@@ -46,6 +46,8 @@ El modelo B obtuvo **6,95 puntos porcentuales** más de exactitud. En cinco ejem
 2. Para abrir el comparador local con los modelos incluidos, ejecuta `python -m http.server 8000 --bind 127.0.0.1 --directory site` y visita [localhost:8000](http://127.0.0.1:8000/).
 3. Los [pesos Keras originales](modelos/keras/) también están versionados, fuera del sitio público. Para volver a exportarlos, instala TensorFlow 2.21.0, tf2onnx 1.17.0, ONNX 1.23.2 y ONNX Runtime 1.32.0 en Python 3.12. Ejecuta `python scripts/exportar_modelos.py modelos/keras site/modelos`. El exportador comprueba las salidas contra Keras.
 
+Para ejecutar el notebook sin Colab, prepara su dataset local en `data/simpsons-mnist-master/` e instala el entorno de entrenamiento con TensorFlow, NumPy, pandas, Matplotlib, Seaborn, Pillow, scikit-learn, nbformat, nbclient e ipykernel. Desde la raíz puedes ejecutar `python scripts/ejecutar_notebook.py artifacts/EVA1_Simpsons_MNIST_EJECUTADO.ipynb`. El script guarda el resultado en la ruta indicada y conserva las salidas parciales si una celda falla.
+
 El navegador admite archivos de hasta 10 MB y 24 megapíxeles. Ajusta la imagen a 28 × 28 píxeles y convierte la entrada a RGB normalizado a `[0, 1]`. El comparador usa Canvas para ajustar la imagen, por lo que el remuestreo puede variar levemente respecto de Pillow. Cloudflare sirve los archivos estáticos y ONNX Runtime Web ejecuta la inferencia localmente. El runtime conserva su [licencia MIT](site/runtime/LICENSE) y [avisos de terceros](site/runtime/ThirdPartyNotices.txt).
 
 Demostración académica independiente, sin afiliación con los titulares de Los Simpson.
