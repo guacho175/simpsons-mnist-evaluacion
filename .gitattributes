@@ -4,3 +4,4 @@
 *.png binary
 site/runtime/** -whitespace
 site/ejemplos/LICENSE -text -whitespace
+*.keras binary
